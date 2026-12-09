@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHILLOUT — Hookah & Lounge</title>
+  <!-- Шрифты: Unbounded (жирный тренд) + Space Grotesk (минимализм) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ПЛАВАЮЩЕЕ МЕНЮ -->
+  <nav class="floating-nav">
+    <a href="#" class="logo">CHILLOUT</a>
+    <div class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#vibe">Атмосфера</a>
+      <a href="#booking">Бронь</a>
+    </div>
+    <a href="#booking" class="nav-btn">Забронировать</a>
+  </nav>
+
+  <!-- РАЗДЕЛЕННЫЙ ГЛАВНЫЙ ЭКРАН -->
+  <header class="split-hero">
+    <div class="hero-text reveal">
+      <span class="tag">EST. 2024 • STERLITAMAK</span>
+      <h1>Твой идеальный <br>
+<span class="outline">вечер.</span></h1>
+      <p>Премиальный табак, авторские миксы и атмосфера, в которой время замирает.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-lime">Смотреть меню</a>
+        <a href="#vibe" class="btn-link">Как это выглядит →</a>
+      </div>
+    </div>
+    <div class="hero-image reveal">
+      <img src="images/1.jpeg" alt="Hookah Vibe">
+      <div class="floating-badge">
+        <span>★ 4.9</span>
+        <p>Рейтинг на картах</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- БЕГУЩАЯ СТРОКА (наклоненная) -->
+  <div class="tilted-marquee">
+    <div class="marquee-content">
+      <span>PREMIUM HOOKAH</span> <span>✦</span> <span>LOUNGE VIBES</span> <span>✦</span> <span>NIGHT AESTHETIC</span> <span>✦</span> <span>PREMIUM HOOKAH</span> <span>✦</span> <span>LOUNGE VIBES</span> <span>✦</span>
+    </div>
+  </div>
+
+  <!-- BENTO GRID МЕНЮ -->
+  <section id="menu" class="section bento-section">
+    <div class="section-title reveal">
+      <h2>Signature Blends</h2>
+      <p>Только авторские миксы от наших мастеров</p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Большая карточка -->
+      <div class="bento-card large reveal">
+        <div class="card-img">
+          <img src="images/11.jpeg" alt="Hookah">
+        </div>
+        <div class="card-content">
+          <h3>Chillout Signature</h3>
+          <p>Ежевика, шалфей, легкая прохлада</p>
+          <span class="price">1400 ₽</span>
+        </div>
+      </div>
+
+      <!-- Маленькая карточка 1 -->
+      <div class="bento-card small reveal">
+        <div class="card-content">
+          <h3>Classic Apple</h3>
+          <p>Двойное яблоко, анис, дымность</p>
+          <span class="price">800 ₽</span>
+        </div>
+      </div>
+
+      <!-- Маленькая карточка 2 -->
+      <div class="bento-card small reveal">
+        <div class="card-content">
+          <h3>Tropic Thunder</h3>
+          <p>Манго, маракуйя, кокос</p>
+          <span class="price">1100 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГОРИЗОНТАЛЬНАЯ ГАЛЕРЕЯ -->
+  <section id="vibe" class="h-gallery-section">
+    <div class="h-gallery-header">
+      <h2>Атмосфера</h2>
+      <p>Листай вбок →</p>
+    </div>
+    <div class="h-gallery">
+      <div class="h-img"><img src="images/2.jpeg" alt="Vibe"></div>
+      <div class="h-img"><img src="images/3.jpeg" alt="Vibe"></div>
+      <div class="h-img"><img src="images/4.jpeg" alt="Vibe"></div>
+      <div class="h-img"><img src="images/5.jpeg" alt="Vibe"></div>
+    </div>
+  </section>
+
+  <!-- БРОНИРОВАНИЕ (БРУТАЛИЗМ) -->
+<section id="booking" class="brutal-booking">
+  <div class="booking-container reveal">
+    <div class="booking-text">
+      <h2>Резерв столика</h2>
+      <p>Оставь номер, и мы наберем тебя в течение 5 минут, чтобы обсудить детали вечера.</p>
+      <div class="contact-mini">
+        <p>ул. Ленина, 15</p>
+        <p>С 16:00 до 02:00</p>
+      </div>
+    </div>
+    <form id="bookingForm" class="minimal-form" novalidate>
+      <input type="text" id="name" placeholder="Твое имя">
+      <input type="tel" id="phone" placeholder="Номер телефона">
+      <button type="submit" class="btn-lime">Жду звонка</button>
+      <p id="success"></p>
+    </form>
+  </div>
+</section>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="footer-logo">CHILLOUT.</div>
+    <p>© 2026 Premium Hookah Lounge. Стерлитамак.</p>
+    <p class="disclaimer">Курение вредит вашему здоровью. 18+</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
