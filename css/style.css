@@ -16,7 +16,8 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: hidden; /* Запрет горизонтального скролла */
+  width: 100%;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -83,6 +84,7 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
   line-height: 1.1;
   margin-bottom: 25px;
   text-transform: uppercase;
+  word-wrap: break-word; /* Важно для длинных слов */
 }
 
 /* Контурный текст */
@@ -106,16 +108,17 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
   border: none; cursor: pointer;
   font-family: var(--font-body);
   transition: 0.3s;
+  text-align: center;
 }
 .btn-lime:hover { filter: brightness(1.2); transform: translateY(-2px); }
-.btn-link { color: var(--text); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--text-muted); padding-bottom: 5px; transition: 0.3s; }
+.btn-link { color: var(--text); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--text-muted); padding-bottom: 5px; transition: 0.3s; text-align: center; }
 .btn-link:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Картинка справа */
 .hero-image {
   position: relative;
   height: 80vh;
-  border-radius: 200px 200px 20px 20px; /* Форма арки */
+  border-radius: 200px 200px 20px 20px;
   overflow: hidden;
 }
 .hero-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -123,7 +126,7 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
 .floating-badge {
   position: absolute;
   bottom: 30px;
-  left: 30px;
+  left: 30px; /* Бейдж внутри картинки */
   background: #fff; color: #000;
   padding: 15px 25px; border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.4);
@@ -200,9 +203,9 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
   padding: 0 5%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* Убираем полосу прокрутки в Firefox */
+  scrollbar-width: none;
 }
-.h-gallery::-webkit-scrollbar { display: none; } /* В Chrome/Safari */
+.h-gallery::-webkit-scrollbar { display: none; }
 
 .h-img {
   flex: 0 0 400px;
@@ -214,7 +217,7 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
 .h-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .h-img:hover img { transform: scale(1.05); }
 
-/* ===== БРОНИРОВАНИЕ (БРУТАЛИЗМ) ===== */
+/* ===== БРОНИРОВАНИЕ ===== */
 .brutal-booking {
   background: var(--surface);
   border-top: 1px solid #222;
@@ -235,8 +238,7 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
 .booking-text p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; }
 .contact-mini { display: flex; gap: 40px; font-weight: 500; color: var(--accent); }
 
-/* Минималистичная форма */
-.minimal-form { display: flex; flex-direction: column; gap: 30px; }
+.minimal-form { display: flex; flex-direction: column; gap: 30px; width: 100%; }
 .minimal-form input {
   background: transparent;
   border: none;
@@ -246,16 +248,14 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
   font-size: 20px;
   font-family: var(--font-body);
   transition: border-color 0.3s;
+  width: 100%;
 }
 .minimal-form input:focus { outline: none; border-bottom-color: var(--accent); }
 .minimal-form .btn-lime { margin-top: 10px; padding: 20px; font-size: 18px; text-transform: uppercase; }
 #success { color: var(--accent); font-size: 16px; margin-top: 10px; }
 
 /* ===== ПОДВАЛ ===== */
-.footer {
-  text-align: center;
-  padding: 60px 20px;
-}
+.footer { text-align: center; padding: 60px 20px; }
 .footer-logo { font-family: var(--font-display); font-size: 40px; font-weight: 800; margin-bottom: 20px; color: #333; }
 .footer p { color: var(--text-muted); font-size: 14px; margin-bottom: 10px; }
 .disclaimer { font-size: 12px; color: #444; margin-top: 20px; }
@@ -264,87 +264,98 @@ h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 600; }
 .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
 .reveal.active { opacity: 1; transform: translateY(0); }
 
-//* ===== АДАПТИВ  ===== */
+/* ========================================================= */
+/* ===== ЖЕСТКИЙ МОБИЛЬНЫЙ ФИКС (ВСЁ В КОЛОНКУ) ===== */
+/* ========================================================= */
 @media screen and (max-width: 900px) {
-  /* Запрещаем горизонтальный скролл */
-  html, body { overflow-x: hidden; }
+  
+  /* Отключаем любой горизонтальный скролл */
+  html, body { overflow-x: hidden !important; width: 100% !important; }
 
+  /* 1. Шапка: прижимаем к верху, убираем плавающий эффект */
   .floating-nav {
-    top: 0;
-    left: 0;
-    transform: none;
-    width: 100%;
-    border-radius: 0;
-    padding: 15px;
-    box-sizing: border-box;
-    flex-direction: column;
-    gap: 15px;
+    position: absolute !important; 
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    padding: 15px !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    background: #080808 !important;
+    border-bottom: 1px solid #222 !important;
   }
-  .nav-btn { width: 100%; box-sizing: border-box; text-align: center; }
+  .nav-btn { width: 100% !important; box-sizing: border-box !important; }
+  .nav-links { gap: 20px !important; }
 
-  /* Главный экран */
+  /* 2. Главный экран: ставим в колонку */
   .split-hero {
-    grid-template-columns: 1fr;
-    padding-top: 200px;
-    gap: 30px;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 160px 20px 40px !important; /* Отступ сверху из-за высокой шапки */
+    gap: 40px !important;
   }
 
-  .hero-text h1 {
-    font-size: 36px;
-    word-break: break-word;
+  .hero-text { width: 100% !important; }
+  
+  /* Уменьшаем огромный текст и разрешаем переносы */
+  .hero-text h1 { 
+    font-size: 38px !important; 
+    word-wrap: break-word !important; 
+    overflow-wrap: break-word !important;
   }
-  .hero-text h1 .outline {
-    -webkit-text-stroke: 1.5px var(--text);
+  .hero-text h1 .outline { -webkit-text-stroke: 1px var(--text) !important; }
+  .hero-text p { max-width: 100% !important; }
+
+  /* Кнопки друг под другом */
+  .hero-actions { 
+    flex-direction: column !important; 
+    width: 100% !important; 
+    gap: 15px !important; 
+  }
+  .btn-lime, .btn-link { width: 100% !important; }
+
+  /* Картинка на всю ширину */
+  .hero-image { 
+    width: 100% !important; 
+    height: 50vh !important; 
+    border-radius: 100px 100px 20px 20px !important;
   }
 
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 15px;
+  /* 3. Бегущая строка: убираем наклон, который ломает экран */
+  .tilted-marquee {
+    transform: none !important; /* Убираем поворот на телефоне */
+    margin: 20px 0 !important;
+    width: 100% !important;
   }
-  .btn-lime { text-align: center; }
-  .btn-link { text-align: center; border-bottom: none; text-decoration: underline; }
 
-  /* Картинка-арка */
-  .hero-image {
-    height: 50vh;
-    border-radius: 100px 100px 20px 20px;
-    width: 100%;
-  }
-  .floating-badge { left: 10px; bottom: 10px; }
-
-  /* Bento Grid (Меню) */
+  /* 4. Bento Grid (Меню): строго в колонку */
   .bento-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    height: auto;
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 20px !important;
   }
-  .bento-card {
-    padding: 20px;
-    box-sizing: border-box;
-  }
-  .bento-card.large {
-    height: auto;
-    padding: 0;
-  }
-  .bento-card.large .card-img {
-    height: 300px;
-    width: 100%;
-  }
-  .bento-card.large .card-content { padding: 20px; }
+  .bento-card { width: 100% !important; box-sizing: border-box !important; padding: 20px !important; }
+  .bento-card.large { height: auto !important; }
+  .bento-card.large .card-img { height: 250px !important; }
 
-  /* Галерея */
-  .h-img { flex: 0 0 280px; height: 350px; }
-  .h-gallery-header h2 { font-size: 32px; }
+  /* 5. Галерея: карточки чуть меньше */
+  .h-img { flex: 0 0 280px !important; height: 350px !important; }
+  .h-gallery-header h2 { font-size: 32px !important; }
 
-  /* Бронирование */
-  .booking-container { grid-template-columns: 1fr; gap: 40px; }
-  .booking-text h2 { font-size: 36px; }
-  .contact-mini { flex-direction: column; gap: 10px; }
-
-  /* Секции */
-  .section-title h2 { font-size: 32px; }
-  .section { padding: 80px 5%; }
-  .brutal-booking { padding: 80px 5%; }
+  /* 6. Бронирование: в колонку */
+  .booking-container { 
+    display: flex !important; 
+    flex-direction: column !important; 
+    gap: 40px !important; 
+  }
+  .booking-text h2 { font-size: 36px !important; }
+  .contact-mini { flex-direction: column !important; gap: 10px !important; }
+  
+  /* 7. Секции */
+  .section { padding: 60px 20px !important; }
+  .brutal-booking { padding: 60px 20px !important; }
+  .section-title h2 { font-size: 32px !important; }
 }
